@@ -1,7 +1,7 @@
 [Desktop Entry]
-Exec=Unciv
+Exec=UncivCustom
 Icon=unciv
-Name=Unciv
+Name=Unciv Custom
 NoDisplay=false
 StartupNotify=true
 Terminal=false

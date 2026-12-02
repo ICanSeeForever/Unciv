@@ -105,7 +105,9 @@ internal object DesktopLauncher {
         // For more info see https://github.com/yairm210/Unciv/pull/3202 and https://github.com/LWJGL/lwjgl/issues/119
         System.setProperty("org.lwjgl.opengl.Display.allowSoftwareOpenGL", "true")
 
-        val dataDirectory = customDataDir ?: "."
+        val dataDirectory = customDataDir ?: if (SharedLibraryLoader.os == Os.Windows && System.getenv("APPDATA") != null)
+            File(System.getenv("APPDATA"), "Unciv Custom").absolutePath
+        else File(System.getProperty("user.home"), ".unciv-custom").absolutePath
 
         val isRunFromJAR = isRunFromJar(this)
         ImagePacker.packImages(isRunFromJAR, dataDirectory)
@@ -113,7 +115,7 @@ internal object DesktopLauncher {
         val config = Lwjgl3ApplicationConfiguration()
         config.setWindowIcon("ExtraImages/Icons/Unciv32.png", "ExtraImages/Icons/Unciv128.png")
         if (SharedLibraryLoader.os == Os.MacOsX) updateDockIconForMacOs("ExtraImages/Icons/Unciv128.png")
-        config.setTitle("Unciv")
+        config.setTitle("Unciv Custom")
         config.setHdpiMode(HdpiMode.Logical)
         config.setWindowSizeLimits(WindowState.minimumWidth, WindowState.minimumHeight, -1, -1)
 
@@ -145,7 +147,7 @@ internal object DesktopLauncher {
 
 
         // HardenGdxAudio extends Lwjgl3Application, and the Lwjgl3Application constructor runs as long as the game runs
-        HardenGdxAudio(DesktopGame(config, customDataDir), config)
+        HardenGdxAudio(DesktopGame(config, dataDirectory), config)
         exitProcess(0)
     }
 

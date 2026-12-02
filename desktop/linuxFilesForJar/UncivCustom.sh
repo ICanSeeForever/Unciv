@@ -1,10 +1,10 @@
 #!/bin/sh
 
-CONFIG_DIR="$HOME/.local/share/Unciv"
+CONFIG_DIR="$HOME/.unciv-custom"
 LOG_FILE=""
 ENABLE_LOG=false
 
-USAGE="Unciv [--help | -h | --config-dir PATH | --log [FILE]]
+USAGE="UncivCustom [--help | -h | --config-dir PATH | --log [FILE]]
 
 Run the Unciv game.
 
@@ -57,10 +57,10 @@ cd "$CONFIG_DIR" || fail "Could not 'cd' to '$CONFIG_DIR'"
 
 if [ "$ENABLE_LOG" = true ]; then
     if [ -n "$LOG_FILE" ]; then
-        java -ea -jar /usr/share/Unciv/Unciv.jar > "$LOG_FILE" 2>&1
+        java -ea -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$CONFIG_DIR" > "$LOG_FILE" 2>&1
     else
-        java -ea -jar /usr/share/Unciv/Unciv.jar
+        java -ea -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$CONFIG_DIR"
     fi
 else
-    java -jar /usr/share/Unciv/Unciv.jar
+    java -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$CONFIG_DIR"
 fi

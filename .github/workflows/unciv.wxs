@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- See the file's history at https://github.com/yairm210/unciv-wix-tests -->
-<?define Name = "Unciv" ?>
+<?define Name = "Unciv Custom" ?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
     <Package Language="1033"
-             Manufacturer="Yair Morgenstern"
+             Manufacturer="ICanSeeForever"
              Name="$(var.Name)"
              Version="$(env.UNCIV_VERSION)"
-             UpgradeCode="74d42802-054a-4869-a703-658c361fe94c">
+             UpgradeCode="dc9e9681-76aa-4ac2-a47f-c5eeafc35a02">
              <!-- MSI versions require a 4-part version, but wix accepts 3 -->
         <Icon Id="icon.ico" SourceFile="extraImages/Icons/Unciv.ico"/>
-        <Upgrade Id="74d42802-054a-4869-a703-658c361fe94c">
+        <Upgrade Id="dc9e9681-76aa-4ac2-a47f-c5eeafc35a02">
           <!-- any installed version, including the mangled ones where the "-patch" string led to the high bit set: remove it -->
           <UpgradeVersion Property="UNCIV_ANY"
                           Minimum="0.0.0" IncludeMinimum="yes" />
@@ -31,7 +31,7 @@
         <MediaTemplate CompressionLevel="high" EmbedCab="yes" />
 
         <DirectoryRef Id="INSTALLFOLDER">
-          <Component Id="Unciv" Guid="59f8e1f6-0aaa-4cb5-9d22-53aeb82b9dc8">
+          <Component Id="Unciv" Guid="792c7865-5a5a-45ba-ae76-6ce77ad2a008">
             <File Id="UncivExe"
                   KeyPath="yes"
                   Checksum="yes"
@@ -47,11 +47,11 @@
             <Files Include="wix-msi-files\**" />
         </ComponentGroup>
 
-        <Component Id="UncivShortcuts" Directory="INSTALLFOLDER" Guid="8e806e5d-f502-4067-9a6e-ef78b718472a">
+        <Component Id="UncivShortcuts" Directory="INSTALLFOLDER" Guid="3e346de5-de4f-4fcc-854a-01066d0cd035">
           <Shortcut Id="StartMenuShortcut"
                     Name="$(var.Name)"
                     Target="[#UncivExe]"
-                    Arguments="--data-dir=[AppDataFolder][ProductName]"
+                    Arguments="&quot;--data-dir=[AppDataFolder][ProductName]&quot;"
                     Icon="icon.ico"
                     Directory="ApplicationProgramsFolder"
                     WorkingDirectory="INSTALLFOLDER" />
@@ -62,7 +62,7 @@
           <RemoveFolder Id="CleanupAppData"
                         Directory="APPDATAFOLDER"
                         On="uninstall" />
-          <RegistryValue Root="HKCU" Key="Software\YairMorgenstern\Unciv" Name="installed" Type="integer" Value="1" KeyPath="yes"/>
+          <RegistryValue Root="HKCU" Key="Software\ICanSeeForever\UncivCustom" Name="installed" Type="integer" Value="1" KeyPath="yes"/>
         </Component>
 
         <Feature Id="ProductFeature" Title="$(var.Name)" Level="1" ConfigurableDirectory="INSTALLFOLDER">

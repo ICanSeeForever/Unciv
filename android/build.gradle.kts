@@ -28,7 +28,7 @@ android {
     }
     defaultConfig {
         namespace = BuildConfig.identifier
-        applicationId = BuildConfig.identifier
+        applicationId = "${BuildConfig.identifier}.custom"
         minSdk = 21
         targetSdk = 36
         versionCode = BuildConfig.appCodeNumber
@@ -141,7 +141,7 @@ tasks.register<Exec>("run") {
     val path = getSdkPath()
     val adb = "$path/platform-tools/adb"
 
-    commandLine(adb, "shell", "am", "start", "-n", "com.unciv.app/AndroidLauncher")
+    commandLine(adb, "shell", "am", "start", "-n", "com.unciv.app.custom/com.unciv.app.AndroidLauncher")
 }
 
 dependencies {

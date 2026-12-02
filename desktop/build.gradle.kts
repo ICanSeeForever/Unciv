@@ -208,6 +208,7 @@ for (platform in Platform.entries) {
         description = "Zip packr output for $platform into a distribution archive"
         archiveFileName.set("${BuildConfig.appName}-$platform.zip")
         from(outputDir) {
+            into("UncivCustom")
             if (platform.unixPermissions) {
                 filesMatching(listOf(
                     "Unciv", "jre/bin/*",
@@ -226,7 +227,7 @@ tasks.register<Zip>("zipLinuxFilesForJar") {
     description = "Zip the Linux support files"
     archiveFileName.set("linuxFilesForJar.zip")
     from(file("linuxFilesForJar")) {
-        filesMatching("Unciv.sh") {
+        filesMatching("UncivCustom.sh") {
             permissions { unix("rwxr-xr-x") }
         }
     }
