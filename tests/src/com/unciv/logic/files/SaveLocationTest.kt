@@ -9,6 +9,24 @@ import org.mockito.Mockito.*
 
 class SaveLocationTest {
     @Test
+    fun customProfileResolvesAndListsSavesOnlyInItsOwnDirectory() {
+        val backend = mock(Files::class.java)
+        val profile = mock(FileHandle::class.java)
+        val folder = handle("custom/SaveFiles", exists = true)
+        val save = handle("custom/SaveFiles/game", exists = true)
+        `when`(backend.isExternalStorageAvailable).thenReturn(true)
+        `when`(backend.absolute("custom")).thenReturn(profile)
+        `when`(profile.child("SaveFiles")).thenReturn(folder)
+        `when`(profile.child("SaveFiles/game")).thenReturn(save)
+        `when`(folder.list()).thenReturn(arrayOf(save))
+
+        val files = UncivFiles(backend, "custom")
+        assertSame(save, files.getSave("game"))
+        assertEquals(listOf(save), files.getSaves().toList())
+        verify(backend, never()).external(anyString())
+    }
+
+    @Test
     fun listsVirtualLocalSavesWithoutNativeFiles() {
         val backend = mock(Files::class.java)
         val folder = handle("SaveFiles", exists = true)

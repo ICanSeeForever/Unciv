@@ -55,6 +55,9 @@ class UncivFiles(
 
     val autosaves = Autosaves(this)
 
+    // A desktop profile must never pick up or overwrite saves belonging to another installation.
+    private val useExternalStorage get() = customDataDirectory == null && files.isExternalStorageAvailable
+
     //region Helpers
 
     fun getLocalFile(fileName: String): FileHandle {
@@ -80,7 +83,7 @@ class UncivFiles(
             gameName, saveFolder, preferExternalStorage, files.externalStoragePath)
         val location = "${saveFolder}/$gameName"
         val localFile = getLocalFile(location)
-        val externalFile = if (files.isExternalStorageAvailable) files.external(location) else null
+        val externalFile = if (useExternalStorage) files.external(location) else null
 
         val toReturn = if (externalFile != null && (
                 externalFile.exists() && !localFile.exists() || // external file is only valid choice
@@ -106,7 +109,7 @@ class UncivFiles(
     }
 
     fun pathToFileHandle(path: String): FileHandle {
-        return if (preferExternalStorage && files.isExternalStorageAvailable) files.external(path)
+        return if (preferExternalStorage && useExternalStorage) files.external(path)
         else getLocalFile(path)
     }
 
@@ -129,7 +132,7 @@ class UncivFiles(
         val localFiles = Sequence { getLocalFile(saveFolder).list().iterator() }
 
         val externalFiles = when {
-            !files.isExternalStorageAvailable -> emptySequence()
+            !useExternalStorage -> emptySequence()
             getDataFolder().file().absolutePath == files.external("").file().absolutePath -> emptySequence()
             else -> Sequence { files.external(saveFolder).list().iterator() }
         }
