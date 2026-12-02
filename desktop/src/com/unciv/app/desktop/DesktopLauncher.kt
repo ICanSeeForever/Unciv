@@ -105,11 +105,10 @@ internal object DesktopLauncher {
         // For more info see https://github.com/yairm210/Unciv/pull/3202 and https://github.com/LWJGL/lwjgl/issues/119
         System.setProperty("org.lwjgl.opengl.Display.allowSoftwareOpenGL", "true")
 
-        val dataDirectory = customDataDir ?: if (SharedLibraryLoader.os == Os.Windows && System.getenv("APPDATA") != null)
-            File(System.getenv("APPDATA"), "Unciv Custom").absolutePath
-        else File(System.getProperty("user.home"), ".unciv-custom").absolutePath
-
         val isRunFromJAR = isRunFromJar(this)
+        val dataDirectory = customDataDir ?: if (isRunFromJAR)
+            File(DesktopLauncher::class.java.protectionDomain.codeSource.location.toURI()).parent
+        else File(".").absolutePath
         ImagePacker.packImages(isRunFromJAR, dataDirectory)
 
         val config = Lwjgl3ApplicationConfiguration()

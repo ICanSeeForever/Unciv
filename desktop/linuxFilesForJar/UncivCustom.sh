@@ -1,6 +1,11 @@
 #!/bin/sh
 
-CONFIG_DIR="$HOME/.unciv-custom"
+JAR="$(dirname "$(readlink -f "$0")")/UncivCustom.jar"
+CONFIG_DIR="$(dirname "$JAR")"
+if [ ! -f "$JAR" ]; then
+    JAR=/usr/share/UncivCustom/UncivCustom.jar
+    CONFIG_DIR="$HOME/.unciv-custom"
+fi
 LOG_FILE=""
 ENABLE_LOG=false
 
@@ -57,10 +62,10 @@ cd "$CONFIG_DIR" || fail "Could not 'cd' to '$CONFIG_DIR'"
 
 if [ "$ENABLE_LOG" = true ]; then
     if [ -n "$LOG_FILE" ]; then
-        java -ea -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$PWD" > "$LOG_FILE" 2>&1
+        java -ea -jar "$JAR" "--data-dir=$PWD" > "$LOG_FILE" 2>&1
     else
-        java -ea -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$PWD"
+        java -ea -jar "$JAR" "--data-dir=$PWD"
     fi
 else
-    java -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$PWD"
+    java -jar "$JAR" "--data-dir=$PWD"
 fi
