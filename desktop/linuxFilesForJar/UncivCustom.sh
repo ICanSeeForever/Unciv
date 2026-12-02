@@ -57,10 +57,10 @@ cd "$CONFIG_DIR" || fail "Could not 'cd' to '$CONFIG_DIR'"
 
 if [ "$ENABLE_LOG" = true ]; then
     if [ -n "$LOG_FILE" ]; then
-        java -ea -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$CONFIG_DIR" > "$LOG_FILE" 2>&1
+        java -ea -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$PWD" > "$LOG_FILE" 2>&1
     else
-        java -ea -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$CONFIG_DIR"
+        java -ea -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$PWD"
     fi
 else
-    java -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$CONFIG_DIR"
+    java -jar /usr/share/UncivCustom/UncivCustom.jar "--data-dir=$PWD"
 fi
